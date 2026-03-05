@@ -1,0 +1,188 @@
+import type { ScaleTemplateEntry } from "./types";
+
+export const scaleTemplates: ScaleTemplateEntry[] = [
+  {
+    id: "major",
+    scaleType: "major",
+    displayName: "Major (Ionian)",
+    intervals: [0, 2, 4, 5, 7, 9, 11],
+    diatonicQualities: ["major", "minor", "minor", "major", "major", "minor", "diminished"],
+    romanNumerals: ["I", "ii", "iii", "IV", "V", "vi", "vii°"],
+    mood:
+      "Bright, confident, and resolved. Major keys convey joy, triumph, and clarity — the emotional backbone of mainstream pop and classic rock anthems.",
+    genreSuggestions: ["pop", "indie-rock", "soul"],
+    exampleTracks: [
+      { title: "Mr. Brightside", artist: "The Killers", key: "C# Major" },
+      { title: "Don't Stop Believin'", artist: "Journey", key: "E Major" },
+      { title: "Happy", artist: "Pharrell Williams", key: "F Major" },
+    ],
+    productionTips: [
+      "Start your chord progressions on the I chord to reinforce the tonal centre — let melodies resolve back to the root for a satisfying feel.",
+      "The V → I cadence (e.g. G → C in C major) is one of the most powerful resolution moves. Use it at the end of phrases or at the chorus drop.",
+      "In Logic Pro, set your project key to the correct major key so that Smart Tempo and MIDI region transpositions stay in key.",
+      "The vi chord (relative minor) is your secret weapon — it adds emotional depth without leaving the key. Try I → V → vi → IV for an instant hook.",
+      "For pop and indie-rock, try voicing chords higher on the keyboard (octave 4–5 range) for clarity over a dense mix.",
+    ],
+  },
+  {
+    id: "natural-minor",
+    scaleType: "natural-minor",
+    displayName: "Natural Minor (Aeolian)",
+    intervals: [0, 2, 3, 5, 7, 8, 10],
+    diatonicQualities: ["minor", "diminished", "major", "minor", "minor", "major", "major"],
+    romanNumerals: ["i", "ii°", "III", "iv", "v", "VI", "VII"],
+    mood:
+      "Melancholic, introspective, and emotional. Natural minor is the foundation of sad, moody, and atmospheric music — from indie ballads to dark hip-hop beats.",
+    genreSuggestions: ["indie-rock", "bedroom-pop", "hip-hop", "r-and-b"],
+    exampleTracks: [
+      { title: "Stairway to Heaven", artist: "Led Zeppelin", key: "A minor" },
+      { title: "Somebody That I Used to Know", artist: "Gotye", key: "D minor" },
+      { title: "LOYALTY.", artist: "Kendrick Lamar", key: "G minor" },
+    ],
+    productionTips: [
+      "The i → VI → III → VII progression (e.g. Am → F → C → G) is the most versatile minor loop in modern music — try it in virtually any genre.",
+      "The VII chord gives a sense of unresolved tension that works great before dropping back to i. Perfect for pre-chorus builds.",
+      "In Logic Pro, set your key signature to the relative major (3 semitones up) if you want Smart Tempo to understand the scale correctly.",
+      "The iv chord (natural minor 4th) gives a deeper, darker feel than a IV major chord — great for verses in hip-hop and R&B.",
+      "Stack 9ths and 11ths on top of your diatonic chords for a more sophisticated minor sound without leaving the scale.",
+    ],
+  },
+  {
+    id: "harmonic-minor",
+    scaleType: "harmonic-minor",
+    displayName: "Harmonic Minor",
+    intervals: [0, 2, 3, 5, 7, 8, 11],
+    diatonicQualities: ["minor", "diminished", "augmented", "minor", "major", "major", "diminished"],
+    romanNumerals: ["i", "ii°", "III+", "iv", "V", "VI", "vii°"],
+    mood:
+      "Dramatic, exotic, and tense. The raised 7th degree creates a powerful V → i resolution and an unmistakable eastern/classical flavour used in dark pop and cinematic beats.",
+    genreSuggestions: ["trap", "r-and-b", "soul"],
+    exampleTracks: [
+      { title: "Smooth Criminal", artist: "Michael Jackson", key: "A harmonic minor" },
+      { title: "Miserlou", artist: "Dick Dale", key: "D harmonic minor" },
+      { title: "My Heart Will Go On", artist: "Celine Dion", key: "E harmonic minor" },
+    ],
+    productionTips: [
+      "The raised 7th (major 7th interval) creates a leading tone that resolves powerfully to the root — use V → i cadences for dramatic tension and release.",
+      "The augmented III+ chord (e.g. C+ in A harmonic minor) is unusual and cinematic — use it sparingly for a film-score effect.",
+      "Try the scale as a melodic element over a static minor chord for an exotic, Middle Eastern or Flamenco feel.",
+      "In Logic Pro's Arpeggiator, set it to the harmonic minor scale for instant tension-building arpeggios over trap hi-hats.",
+      "Layer a piano playing the scale's characteristic raised 7th against a low 808 for a dramatic dark R&B texture.",
+    ],
+  },
+  {
+    id: "dorian",
+    scaleType: "dorian",
+    displayName: "Dorian",
+    intervals: [0, 2, 3, 5, 7, 9, 10],
+    diatonicQualities: ["minor", "minor", "major", "major", "minor", "diminished", "major"],
+    romanNumerals: ["i", "ii", "III", "IV", "v", "vi°", "VII"],
+    mood:
+      "Funky, soulful, and cool. Dorian is like natural minor but with a raised 6th — giving it brightness and groove that sits perfectly in soul, funk, R&B and jazz-influenced hip-hop.",
+    genreSuggestions: ["soul", "r-and-b", "hip-hop", "bedroom-pop"],
+    exampleTracks: [
+      { title: "Scarborough Fair", artist: "Simon & Garfunkel", key: "E Dorian" },
+      { title: "So What", artist: "Miles Davis", key: "D Dorian" },
+      { title: "Superstition", artist: "Stevie Wonder", key: "Eb Dorian" },
+    ],
+    productionTips: [
+      "The IV major chord is Dorian's signature — it doesn't exist in natural minor. This IV gives warmth and lift that makes Dorian feel less dark than Aeolian.",
+      "Try i → IV loops (e.g. Dm → G in D Dorian) for a groove-based vamp — this is the foundation of countless funk and soul tracks.",
+      "The ii minor chord works beautifully as a ii → V substitution if you're thinking jazz-inflected progressions.",
+      "In Logic Pro, set your scale to Dorian in the Score Editor or use it to guide MIDI region transpositions while keeping the groove intact.",
+      "Stack 9ths on the i chord in Dorian for a lush, neo-soul texture — the raised 6th of the scale sounds naturally in the chord voicing.",
+    ],
+  },
+  {
+    id: "mixolydian",
+    scaleType: "mixolydian",
+    displayName: "Mixolydian",
+    intervals: [0, 2, 4, 5, 7, 9, 10],
+    diatonicQualities: ["major", "minor", "diminished", "major", "minor", "minor", "major"],
+    romanNumerals: ["I", "ii", "iii°", "IV", "v", "vi", "VII"],
+    mood:
+      "Bluesy, rock-driven, and anthemic. Mixolydian is major but with a flattened 7th — giving it the edge of blues without the darkness of minor. Essential for classic rock, indie, and pop-punk.",
+    genreSuggestions: ["indie-rock", "pop", "soul"],
+    exampleTracks: [
+      { title: "Norwegian Wood", artist: "The Beatles", key: "E Mixolydian" },
+      { title: "Sweet Home Alabama", artist: "Lynyrd Skynyrd", key: "D Mixolydian" },
+      { title: "Clocks", artist: "Coldplay", key: "Eb Mixolydian" },
+    ],
+    productionTips: [
+      "The VII major chord is Mixolydian's defining chord — it doesn't resolve like a dominant 7th would. Loop I → VII or I → VII → IV for an instantly classic rock feel.",
+      "Mixolydian melodies naturally use the flattened 7th as a passing note — let your melody sit on that note for a bluesy, unresolved tension.",
+      "Try I → VII → IV → I for a 3-chord indie rock anthem — this progression works in virtually any tempo.",
+      "In Logic Pro, add a subtle guitar amp saturation (Amp Designer → Vintage British) to electric piano or synth to emphasise the bluesy Mixolydian character.",
+      "The v minor chord (instead of V major) is what separates Mixolydian from regular major — lean into it for a modal, almost meditative feel.",
+    ],
+  },
+  {
+    id: "pentatonic-major",
+    scaleType: "pentatonic-major",
+    displayName: "Pentatonic Major",
+    intervals: [0, 2, 4, 7, 9],
+    diatonicQualities: [],
+    romanNumerals: [],
+    mood:
+      "Open, uplifting, and universally melodic. The major pentatonic avoids the 4th and 7th scale degrees — removing tension and creating melodies that feel effortless and sing-able across pop, country, and soul.",
+    genreSuggestions: ["pop", "soul", "bedroom-pop"],
+    exampleTracks: [
+      { title: "My Girl", artist: "The Temptations", key: "C major pentatonic" },
+      { title: "I Want You Back", artist: "Jackson 5", key: "Ab major pentatonic" },
+      { title: "Isn't She Lovely", artist: "Stevie Wonder", key: "E major pentatonic" },
+    ],
+    productionTips: [
+      "Major pentatonic is the easiest scale for writing memorable vocal hooks — every note works over the I, IV, and V chords simultaneously.",
+      "Try improvising melodies using only these 5 notes over a chord progression — the simplicity forces you into strong melodic choices.",
+      "Layer two guitars an octave apart both playing the pentatonic scale for a full, classic-rock melody effect.",
+      "In Logic Pro, use the MIDI region's scale quantise feature and set it to major pentatonic to snap off-key notes into place during editing.",
+      "The 2nd and 6th scale degrees (missing from the full major scale) are what you've removed — adding them back sparingly creates interest and surprise.",
+    ],
+  },
+  {
+    id: "pentatonic-minor",
+    scaleType: "pentatonic-minor",
+    displayName: "Pentatonic Minor",
+    intervals: [0, 3, 5, 7, 10],
+    diatonicQualities: [],
+    romanNumerals: [],
+    mood:
+      "Gritty, expressive, and versatile. Minor pentatonic is the most-used scale in blues, rock, hip-hop, and R&B. Its 5 notes are inherently powerful and emotionally direct.",
+    genreSuggestions: ["hip-hop", "r-and-b", "indie-rock", "trap"],
+    exampleTracks: [
+      { title: "Smoke on the Water", artist: "Deep Purple", key: "G minor pentatonic" },
+      { title: "Born Under a Bad Sign", artist: "Albert King", key: "C minor pentatonic" },
+      { title: "HUMBLE.", artist: "Kendrick Lamar", key: "D minor pentatonic" },
+    ],
+    productionTips: [
+      "All 5 notes of the minor pentatonic work safely over a minor 7th chord vamp — this is why it's the go-to scale for hip-hop and R&B melodies and sample flips.",
+      "Add the flattened 5th (blues note) between scale degrees 4 and 5 to get the full blues scale — one extra note with massive impact.",
+      "For trap melodies, use minor pentatonic on a piano or flute VST and play runs (fast ascending/descending passages) for an instantly recognizable trap aesthetic.",
+      "In Logic Pro, the MIDI Transform window can quantize incoming notes to the minor pentatonic — useful for melodic autotune-style effects.",
+      "Stack the root, b3, and 5 (the first three minor pentatonic degrees) in your bass line for a locked-in, heavy low end that complements any minor pentatonic melody.",
+    ],
+  },
+  {
+    id: "blues",
+    scaleType: "blues",
+    displayName: "Blues Scale",
+    intervals: [0, 3, 5, 6, 7, 10],
+    diatonicQualities: [],
+    romanNumerals: [],
+    mood:
+      "Raw, expressive, and soulful. The blues scale is the minor pentatonic with a flattened 5th ('blue note') added — creating the iconic tension that defines blues, soul, and classic rock.",
+    genreSuggestions: ["soul", "indie-rock", "r-and-b"],
+    exampleTracks: [
+      { title: "The Thrill Is Gone", artist: "B.B. King", key: "B blues" },
+      { title: "Pride and Joy", artist: "Stevie Ray Vaughan", key: "E blues" },
+      { title: "Use Me", artist: "Bill Withers", key: "E blues" },
+    ],
+    productionTips: [
+      "The blue note (flattened 5th, e.g. Eb in A blues) is the emotional heart of the scale — use it as a passing note between the 4th and 5th for maximum tension.",
+      "Don't overuse the blue note; treat it as a 'lean-on' note that resolves either up to the 5th or down to the 4th for its full effect.",
+      "Blues melodies work beautifully over dominant 7th chord vamps (I7, IV7, V7) — the scale's b7 matches the chord's dominant 7th naturally.",
+      "In Logic Pro, try Vintage Clav or a Rhodes preset with light overdrive for an authentic blues-soul keyboard sound over blues-scale runs.",
+      "For a modern soul or R&B approach, combine blues scale phrasing with the 9th and 13th extensions on your chords — the contrast is what makes it feel sophisticated.",
+    ],
+  },
+];

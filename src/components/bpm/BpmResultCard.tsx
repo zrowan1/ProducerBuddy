@@ -1,26 +1,41 @@
+"use client";
+
 import type { BpmEntry } from "@/data/types";
 import ResultCard from "@/components/ui/ResultCard";
 import BpmMeter from "./BpmMeter";
-import { Disc3, Zap } from "lucide-react";
+import { Disc3, Zap, Bookmark, BookmarkCheck } from "lucide-react";
+import { useFavourites } from "@/lib/useFavourites";
 
 interface BpmResultCardProps {
   data: BpmEntry;
 }
 
 export default function BpmResultCard({ data }: BpmResultCardProps) {
+  const { isFavourite, toggleFavourite } = useFavourites();
+  const saved = isFavourite(data.id, "bpm");
+
   return (
     <ResultCard>
       {/* BPM Range display */}
       <div className="mb-4">
-        <div className="flex items-baseline gap-2 mb-3">
-          <span className="font-mono font-bold text-4xl text-accent-cyan">
-            {data.bpmMin}
-          </span>
-          <span className="text-text-muted font-mono text-lg">—</span>
-          <span className="font-mono font-bold text-4xl text-accent-cyan">
-            {data.bpmMax}
-          </span>
-          <span className="text-text-secondary font-mono text-sm ml-1">BPM</span>
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono font-bold text-4xl text-accent-cyan">
+              {data.bpmMin}
+            </span>
+            <span className="text-text-muted font-mono text-lg">—</span>
+            <span className="font-mono font-bold text-4xl text-accent-cyan">
+              {data.bpmMax}
+            </span>
+            <span className="text-text-secondary font-mono text-sm ml-1">BPM</span>
+          </div>
+          <button
+            onClick={() => toggleFavourite(data.id, "bpm", data)}
+            className="text-text-muted hover:text-accent-cyan transition-colors flex-shrink-0 mt-1"
+            aria-label={saved ? "Remove from favourites" : "Save to favourites"}
+          >
+            {saved ? <BookmarkCheck size={18} className="text-accent-cyan" /> : <Bookmark size={18} />}
+          </button>
         </div>
         <BpmMeter bpmMin={data.bpmMin} bpmMax={data.bpmMax} />
       </div>

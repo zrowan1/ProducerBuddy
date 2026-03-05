@@ -6,7 +6,7 @@ interface ToolCardProps {
   description: string;
   href: string;
   Icon: LucideIcon;
-  accentColor?: "violet" | "cyan" | "amber";
+  accentColor?: "violet" | "cyan" | "amber" | "emerald" | "orange" | "fuchsia";
 }
 
 const colorMap = {
@@ -27,6 +27,24 @@ const colorMap = {
     icon: "text-accent-amber",
     border: "hover:border-amber-500/50",
     gradient: "group-hover:from-amber-500/5",
+  },
+  emerald: {
+    bg: "bg-emerald-500/10",
+    icon: "text-accent-emerald",
+    border: "hover:border-emerald-500/50",
+    gradient: "group-hover:from-emerald-500/5",
+  },
+  orange: {
+    bg: "bg-orange-500/10",
+    icon: "text-accent-orange",
+    border: "hover:border-orange-500/50",
+    gradient: "group-hover:from-orange-500/5",
+  },
+  fuchsia: {
+    bg: "bg-fuchsia-500/10",
+    icon: "text-accent-fuchsia",
+    border: "hover:border-fuchsia-500/50",
+    gradient: "group-hover:from-fuchsia-500/5",
   },
 };
 

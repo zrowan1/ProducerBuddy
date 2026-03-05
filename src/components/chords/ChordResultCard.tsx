@@ -1,13 +1,36 @@
+"use client";
+
+import { useState, useRef } from "react";
 import type { ChordProgression } from "@/data/types";
 import ResultCard from "@/components/ui/ResultCard";
 import ChordNotesPill from "./ChordNotesPill";
-import { Music, Lightbulb } from "lucide-react";
+import { Music, Lightbulb, Play, Square, Bookmark, BookmarkCheck } from "lucide-react";
+import { playProgression } from "@/lib/chordAudio";
+import { useFavourites } from "@/lib/useFavourites";
 
 interface ChordResultCardProps {
   data: ChordProgression;
 }
 
 export default function ChordResultCard({ data }: ChordResultCardProps) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const stopRef = useRef<(() => void) | null>(null);
+  const { isFavourite, toggleFavourite } = useFavourites();
+  const saved = isFavourite(data.id, "chord");
+
+  const audioSupported = typeof window !== "undefined" && !!window.AudioContext;
+
+  function handlePlay() {
+    if (isPlaying) {
+      stopRef.current?.();
+      return;
+    }
+    setIsPlaying(true);
+    const chordSymbols = data.progression.map((n) => n.chord);
+    const handle = playProgression(chordSymbols, 80, () => setIsPlaying(false));
+    stopRef.current = handle.stop;
+  }
+
   return (
     <ResultCard>
       <div className="flex items-start justify-between gap-2 mb-4">
@@ -19,9 +42,32 @@ export default function ChordResultCard({ data }: ChordResultCardProps) {
             {data.moods.join(" · ")}
           </p>
         </div>
-        <span className="shrink-0 text-xs font-mono text-text-muted bg-surface-elevated px-2 py-1 rounded border border-border">
-          {data.progression.length} chords
-        </span>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          {audioSupported && (
+            <button
+              onClick={handlePlay}
+              className={`flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg border transition-colors ${
+                isPlaying
+                  ? "bg-accent-violet/20 border-accent-violet/40 text-accent-violet"
+                  : "bg-surface-elevated border-border text-text-muted hover:text-accent-violet hover:border-accent-violet/40"
+              }`}
+              aria-label={isPlaying ? "Stop playback" : "Play progression"}
+            >
+              {isPlaying ? <Square size={11} /> : <Play size={11} />}
+              {isPlaying ? "Stop" : "Play"}
+            </button>
+          )}
+          <button
+            onClick={() => toggleFavourite(data.id, "chord", data)}
+            className="text-text-muted hover:text-accent-violet transition-colors"
+            aria-label={saved ? "Remove from favourites" : "Save to favourites"}
+          >
+            {saved ? <BookmarkCheck size={18} className="text-accent-violet" /> : <Bookmark size={18} />}
+          </button>
+          <span className="text-xs font-mono text-text-muted bg-surface-elevated px-2 py-1 rounded border border-border">
+            {data.progression.length} chords
+          </span>
+        </div>
       </div>
 
       {/* Chord Pills */}
